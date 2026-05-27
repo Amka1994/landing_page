@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Community — TEMUGE BI</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0F172A;--navy-light:#1A2A44;
+  --gray-blue:#94A3B8;--gray-blue-light:#E2E8F0;
+  --border:rgba(15,23,42,0.07);
+  --accent:#94A3B8;--accent-dark:#64748B;--accent-soft:#F1F5F9;--accent-mid:#E2E8F0;
+  --green:#22C55E;
+}
+html,body{overflow-x:hidden;}
+body{font-family:'IBM Plex Sans','Segoe UI',sans-serif;background:#F7F8FB;color:#0F172A;}
+h1,h2,h3{font-family:'Space Grotesk','Segoe UI',sans-serif;letter-spacing:-0.02em;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+.container{max-width:1320px;margin:0 auto;padding:0 32px;width:100%;}
+
+/* NAV */
+.nav{background:rgba(10,18,36,0.98);backdrop-filter:blur(16px);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.05);transition:box-shadow .3s;}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.28);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;}
+.nav-logo{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.nav-logo img{width:34px;height:34px;object-fit:contain;}
+.logo-name{font-size:13px;font-weight:600;color:#fff;letter-spacing:1px;display:block;}
+.logo-tagline{font-size:9px;color:var(--gray-blue);display:block;}
+.nav-search{flex:1;max-width:480px;position:relative;}
+.nav-search input{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 14px 8px 38px;font-size:13px;color:#fff;font-family:inherit;outline:none;transition:border-color .2s,background .2s;}
+.nav-search input::placeholder{color:rgba(148,163,184,0.65);}
+.nav-search input:focus{border-color:rgba(99,144,255,0.5);background:rgba(255,255,255,0.1);}
+.nav-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gray-blue);font-size:14px;}
+.nav-links{display:flex;align-items:center;gap:20px;flex-shrink:0;}
+.nav-links a{font-size:13px;color:rgba(148,163,184,0.85);transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-links a.active{color:#fff;font-weight:600;position:relative;}
+.nav-links a.active::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px;opacity:0.7;}
+.nav-btn-outline{border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;background:transparent;transition:all .2s;}
+.nav-btn-outline:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.35);}
+.nav-btn{background:var(--accent);color:#0F172A;padding:7px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;box-shadow:0 4px 14px rgba(148,163,184,0.4);transition:all .2s;}
+.nav-btn:hover{background:var(--accent-dark);color:#fff;box-shadow:0 6px 20px rgba(100,116,139,0.45);}
+
+/* PAGE HEADER */
+.page-header{background:var(--navy);padding:44px 0 36px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.05);}
+.page-header::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 5% 50%,rgba(56,189,248,0.15),transparent 65%),radial-gradient(ellipse 55% 80% at 95% 15%,rgba(34,197,94,0.12),transparent 60%);pointer-events:none;}
+.page-header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;z-index:1;}
+.page-header-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;color:rgba(148,163,184,0.95);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;background:rgba(148,163,184,0.12);border:1px solid rgba(148,163,184,0.28);border-radius:20px;padding:4px 13px;}
+.page-header h1{font-size:34px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-0.03em;}
+.page-header p{font-size:13px;color:rgba(148,163,184,0.8);line-height:1.65;max-width:440px;}
+.page-header-stats{display:flex;gap:0;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:16px;overflow:hidden;}
+.ph-stat{text-align:center;padding:18px 30px;position:relative;}
+.ph-stat+.ph-stat::before{content:"";position:absolute;left:0;top:22%;height:56%;width:1px;background:rgba(255,255,255,0.09);}
+.ph-stat-v{display:block;font-size:24px;font-weight:700;color:#fff;line-height:1.1;font-family:'Space Grotesk',sans-serif;}
+.ph-stat-l{display:block;font-size:10px;color:rgba(148,163,184,0.65);margin-top:4px;letter-spacing:0.03em;}
+
+/* FILTER */
+.filter-bar{background:#fff;border-bottom:1px solid rgba(15,23,42,0.06);position:sticky;top:62px;z-index:90;box-shadow:0 2px 14px rgba(15,23,42,0.05);}
+.filter-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;}
+.filter-tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;}
+.filter-tabs::-webkit-scrollbar{display:none;}
+.ftab{padding:7px 17px;border-radius:20px;font-size:12px;font-weight:500;color:#64748B;cursor:pointer;border:none;background:transparent;white-space:nowrap;transition:all .18s;}
+.ftab:hover{background:#F1F5F9;color:var(--navy);}
+.ftab.active{background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(15,23,42,0.2);}
+.filter-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.sort-select{border:1px solid rgba(15,23,42,0.1);border-radius:8px;padding:6px 12px;font-size:12px;color:#475569;background:#fff;cursor:pointer;outline:none;font-family:inherit;transition:border-color .15s;}
+.sort-select:focus{border-color:var(--accent-dark);}
+
+/* MAIN */
+.main{padding:0 0 64px;}
+
+/* SECTION HEADER */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.sec-head-left{display:flex;flex-direction:column;gap:2px;}
+.sec-badge{display:inline-block;font-size:10px;font-weight:600;padding:3px 11px;border-radius:20px;margin-bottom:7px;letter-spacing:0.05em;text-transform:uppercase;}
+.sec-badge.blue{background:var(--accent-mid);color:var(--navy);}
+.sec-badge.green{background:#DCFCE7;color:#166534;}
+.sec-badge.purple{background:#EDE9FE;color:#5b21b6;}
+.sec-badge.people{background:var(--accent-mid);color:var(--navy);}
+.sec-head h2{font-size:19px;font-weight:700;color:var(--navy);}
+.sec-head p{font-size:12px;color:var(--gray-blue);}
+.see-all{font-size:12px;font-weight:600;color:var(--navy);border:1.5px solid var(--accent-mid);border-radius:9px;padding:7px 16px;cursor:pointer;background:transparent;transition:all .15s;flex-shrink:0;display:inline-flex;align-items:center;gap:5px;}
+.see-all:hover{background:var(--accent-soft);border-color:var(--accent);}
+
+/* AUTHOR SECTION WRAP */
+.author-scroll-wrap{position:relative;margin-bottom:0;background:#fff;padding:32px 0;border-bottom:1px solid rgba(15,23,42,0.08);}
+.author-scroll{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px;}
+.author-scroll::-webkit-scrollbar{display:none;}
+
+/* AUTHOR CARD */
+.author-card{flex-shrink:0;width:240px;background:#fff;border:1px solid rgba(15,23,42,0.07);border-radius:18px;overflow:hidden;scroll-snap-align:start;box-shadow:0 2px 12px rgba(15,23,42,0.06);transition:box-shadow .25s,transform .25s;}
+.author-card:hover{box-shadow:0 12px 36px rgba(15,23,42,0.14);transform:translateY(-4px);}
+.author-avatar-wrap{display:flex;justify-content:center;padding-top:20px;}
+.author-avatar-img{width:76px;height:76px;border-radius:50%;border:3px solid var(--accent-mid);object-fit:cover;object-position:top center;display:block;box-shadow:0 4px 16px rgba(15,23,42,0.15);transition:transform .3s ease;}
+.author-card:hover .author-avatar-img{transform:scale(1.06);}
+.author-body{padding:12px 18px 18px;text-align:center;background:#fff;}
+.author-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.author-loc{font-size:11px;color:var(--gray-blue);margin-bottom:12px;display:inline-flex;align-items:center;gap:3px;}
+.author-contact{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;padding:12px 0;border-top:1px solid rgba(15,23,42,0.06);border-bottom:1px solid rgba(15,23,42,0.06);}
+.author-contact-row{display:flex;align-items:center;gap:7px;font-size:11px;color:#475569;text-decoration:none;transition:color .15s;}
+.author-contact-row:hover{color:var(--navy);}
+.author-contact-row i{font-size:13px;color:#94A3B8;flex-shrink:0;transition:color .15s;}
+.author-contact-row:hover i{color:var(--accent-dark);}
+.author-contact-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.author-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:14px;background:var(--accent-soft);border-radius:12px;padding:10px 6px;}
+.author-stat-v{display:block;font-size:15px;font-weight:700;color:var(--navy);line-height:1.1;font-family:'Space Grotesk',sans-serif;}
+.author-stat-l{display:block;font-size:9px;color:var(--gray-blue);margin-top:2px;}
+.author-btns{display:flex;}
+.btn-follow{flex:1;background:var(--navy);color:#fff;border:none;border-radius:10px;padding:9px 0;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 3px 10px rgba(15,23,42,0.2);}
+.btn-follow:hover{background:#1e3a5f;box-shadow:0 5px 18px rgba(15,23,42,0.3);transform:translateY(-1px);}
+.btn-follow.following{background:var(--accent-soft);color:var(--navy);box-shadow:none;border:1.5px solid var(--accent-mid);}
+.btn-follow.following:hover{background:var(--accent-mid);}
+
+/* SCROLL ARROWS */
+.scroll-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;background:#fff;border:1px solid rgba(15,23,42,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;box-shadow:0 2px 10px rgba(15,23,42,0.1);transition:all .2s;}
+.scroll-arrow:hover{box-shadow:0 4px 18px rgba(15,23,42,0.18);transform:translateY(-50%) scale(1.1);}
+.scroll-arrow.left{left:-17px;}
+.scroll-arrow.right{right:-17px;}
+
+/* VIZ SECTION */
+.viz-section{margin-bottom:0;background:#fff;padding:32px 0;border-bottom:1px solid rgba(15,23,42,0.08);}
+.viz-section:nth-child(even){background:#F8FAFC;}
+.viz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.viz-card{background:var(--accent-soft);border:1px solid rgba(15,23,42,0.07);border-radius:14px;overflow:hidden;cursor:pointer;transition:box-shadow .25s,transform .25s;box-shadow:0 1px 6px rgba(15,23,42,0.04);}
+.viz-card:hover{box-shadow:0 14px 36px rgba(15,23,42,0.14);transform:translateY(-4px);}
+.viz-thumb{height:164px;position:relative;overflow:hidden;}
+.viz-views{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.62);color:#fff;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(6px);}
+.viz-body{padding:13px 14px 14px;background:#fff;}
+.viz-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.45;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.viz-author{font-size:11px;color:var(--gray-blue);margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+.viz-author-dot{width:16px;height:16px;border-radius:50%;background:var(--accent-mid);display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--navy);flex-shrink:0;}
+.viz-footer{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid rgba(15,23,42,0.06);}
+.viz-actions{display:flex;align-items:center;gap:12px;}
+.viz-action{display:flex;align-items:center;gap:3px;font-size:11px;color:#94A3B8;cursor:pointer;transition:color .15s;}
+.viz-action:hover{color:#e11d48;}
+.viz-action i{font-size:13px;}
+.viz-bookmark{color:#94A3B8;cursor:pointer;font-size:15px;transition:color .15s;}
+.viz-bookmark:hover{color:var(--navy);}
+.viz-price{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#0F172A;background:#94A3B8;border-radius:6px;padding:3px 9px;margin-bottom:8px;}
+.viz-price-free{background:#DCFCE7;color:#166534;}
+
+/* TOAST */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);background:#0F172A;color:#fff;padding:12px 24px;border-radius:12px;font-size:13px;box-shadow:0 8px 32px rgba(0,0,0,0.28);z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s;opacity:0;pointer-events:none;white-space:nowrap;border:1px solid rgba(255,255,255,0.07);}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+@media(max-width:1024px){.viz-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:768px){
+  .viz-grid{grid-template-columns:repeat(2,1fr);}
+  .nav-search{display:none;}
+  .nav-links a:not(.active){display:none;}
+  .page-header-stats{display:none;}
+  .author-scroll-wrap,.viz-section{padding:16px 18px;}
+  .container{padding:0 18px;}
+}
+@media(max-width:480px){.viz-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="temuge_bi_landing_5.html" class="nav-logo">
+      <img src="data:image/png;base64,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" alt="TEMUGE BI"/>
+      <div>
+        <span class="logo-name">TEMUGE BI</span>
+        <span class="logo-tagline">Өгөгдлийг ухаалгаар</span>
+      </div>
+    </a>
+    <div class="nav-search">
+      <i class="ti ti-search"></i>
+      <input type="text" placeholder="Зохиогч, dashboard, hashtag хайх..."/>
+    </div>
+    <div class="nav-links">
+      <a href="temuge_bi_landing_5.html#ai">AI Agent</a>
+      <a href="community.html" class="active">Community</a>
+      <a href="temuge_bi_landing_5.html#integration">Интеграц</a>
+      <a href="temuge_bi_landing_5.html#pricing">Үнэ</a>
+      <button class="nav-btn-outline">Нэвтрэх</button>
+      <button class="nav-btn">Бүртгүүлэх</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="container page-header-inner">
+    <div>
+      <div class="page-header-eyebrow"><i class="ti ti-users" style="font-size:11px;"></i> Монголын BI Платформ</div>
+      <h1>Community</h1>
+    </div>
+    <div class="page-header-stats">
+      <div class="ph-stat"><span class="ph-stat-v">200+</span><span class="ph-stat-l">Зохиогч</span></div>
+      <div class="ph-stat"><span class="ph-stat-v">2,000+</span><span class="ph-stat-l">Dashboard</span></div>
+      <div class="ph-stat"><span class="ph-stat-v">₮2M+</span><span class="ph-stat-l">Олгосон орлого</span></div>
+      <div class="ph-stat"><span class="ph-stat-v">80%</span><span class="ph-stat-l">Таны авах хувь</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="container filter-inner">
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterTab(this)">Бүгд</button>
+      <button class="ftab" onclick="filterTab(this)">Санхүү</button>
+      <button class="ftab" onclick="filterTab(this)">Борлуулалт</button>
+      <button class="ftab" onclick="filterTab(this)">HR</button>
+      <button class="ftab" onclick="filterTab(this)">Маркетинг</button>
+      <button class="ftab" onclick="filterTab(this)">ERP</button>
+      <button class="ftab" onclick="filterTab(this)">Дэлгүүр</button>
+      <button class="ftab" onclick="filterTab(this)">Тренд шинжилгээ</button>
+    </div>
+    <div class="filter-right">
+      <i class="ti ti-arrows-sort" style="font-size:14px;color:#64748B;"></i>
+      <select class="sort-select">
+        <option>Алдартай</option>
+        <option>Шинэ</option>
+        <option>Өндөр үнэлгээ</option>
+        <option>Их татсан</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+    <!-- FEATURED AUTHORS -->
+    <div class="author-scroll-wrap">
+      <div class="container">
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <h2>Онцлох зохиогчид</h2>
+          <p>Дагаад тэдний шинэ ажлыг хамгийн түрүүнд харна уу</p>
+        </div>
+        <button class="see-all" onclick="showToast('Бүх зохиогчид удахгүй нэвтрэх боломжтой!')">Бүгдийг харах <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      <button class="scroll-arrow left" onclick="scrollAuthors(-1)"><i class="ti ti-chevron-left" style="font-size:14px;color:#0F172A;"></i></button>
+      <div class="author-scroll" id="author-scroll">
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="amka.jpg" alt="У.Амаржаргал"/></div>
+          <div class="author-body">
+            <div class="author-name">У.Амаржаргал</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Улаанбаатар, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:munkh@example.mn"><i class="ti ti-mail"></i><span>munkh@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699112233"><i class="ti ti-phone"></i><span>+976 9911-2233</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/munkh</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">12</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">238</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">14</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=44" alt="Д.Ариунаа"/></div>
+          <div class="author-body">
+            <div class="author-name">Д.Ариунаа</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Улаанбаатар, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:ariunaa@example.mn"><i class="ti ti-mail"></i><span>ariunaa@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699445566"><i class="ti ti-phone"></i><span>+976 9944-5566</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/ariunaa</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">8</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">156</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">22</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=52" alt="Эрхэмбаяр Б."/></div>
+          <div class="author-body">
+            <div class="author-name">Эрхэмбаяр Б.</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Улаанбаатар, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:erkhembayar@example.mn"><i class="ti ti-mail"></i><span>erkhembayar@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699887766"><i class="ti ti-phone"></i><span>+976 9988-7766</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/erkhem</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">21</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">412</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">8</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow following" onclick="toggleFollow(this)">Дагаж байна</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=47" alt="Б.Энхтуяа"/></div>
+          <div class="author-body">
+            <div class="author-name">Б.Энхтуяа</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Улаанбаатар, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:enkh@example.mn"><i class="ti ti-mail"></i><span>enkh@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699001122"><i class="ti ti-phone"></i><span>+976 9900-1122</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/enkh</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">9</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">187</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">31</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=68" alt="Д.Болд"/></div>
+          <div class="author-body">
+            <div class="author-name">Д.Болд</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Дархан, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:bold@example.mn"><i class="ti ti-mail"></i><span>bold@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699334455"><i class="ti ti-phone"></i><span>+976 9933-4455</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/bold</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">15</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">341</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">5</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=27" alt="Н.Сарнай"/></div>
+          <div class="author-body">
+            <div class="author-name">Н.Сарнай</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Эрдэнэт, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:sarnai@example.mn"><i class="ti ti-mail"></i><span>sarnai@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699556677"><i class="ti ti-phone"></i><span>+976 9955-6677</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/sarnai</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">11</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">295</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">18</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="author-card">
+          <div class="author-avatar-wrap"><img class="author-avatar-img" src="https://i.pravatar.cc/300?img=36" alt="Г.Оюунчимэг"/></div>
+          <div class="author-body">
+            <div class="author-name">Г.Оюунчимэг</div>
+            <div class="author-loc"><i class="ti ti-map-pin" style="font-size:11px;margin-right:3px;"></i>Улаанбаатар, Монгол</div>
+            <div class="author-contact">
+              <a class="author-contact-row" href="mailto:oyunchimeg@example.mn"><i class="ti ti-mail"></i><span>oyunchimeg@example.mn</span></a>
+              <a class="author-contact-row" href="tel:+97699778899"><i class="ti ti-phone"></i><span>+976 9977-8899</span></a>
+              <a class="author-contact-row" href="#" onclick="showToast('LinkedIn профайл удахгүй нэвтрэх боломжтой!');return false;"><i class="ti ti-brand-linkedin"></i><span>linkedin.com/in/oyunchimeg</span></a>
+            </div>
+            <div class="author-stats">
+              <div><span class="author-stat-v">6</span><span class="author-stat-l">dashboard</span></div>
+              <div><span class="author-stat-v">94</span><span class="author-stat-l">дагагч</span></div>
+              <div><span class="author-stat-v">42</span><span class="author-stat-l">дагадаг</span></div>
+            </div>
+            <div class="author-btns">
+              <button class="btn-follow" onclick="toggleFollow(this)">Дагах</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="scroll-arrow right" onclick="scrollAuthors(1)"><i class="ti ti-chevron-right" style="font-size:14px;color:#0F172A;"></i></button>
+      </div><!-- /container -->
+    </div>
+
+    <!-- VIZ SECTION 1: Санхүүгийн шинжилгээ -->
+    <div class="viz-section">
+      <div class="container">
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-badge blue">Санхүү</span>
+          <h2>Санхүүгийн шинжилгээ</h2>
+          <p>Орлого, зардал, ашгийн цогц харагдац</p>
+        </div>
+        <button class="see-all" onclick="showToast('Санхүүгийн бүх dashboard удахгүй нэвтрэх боломжтой!')">Бүгдийг харах <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      <div class="viz-grid">
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0F172A,#1a2f4a);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <defs><linearGradient id="vg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94A3B8" stop-opacity=".4"/><stop offset="100%" stop-color="#94A3B8" stop-opacity="0"/></linearGradient></defs>
+              <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+              <line x1="0" y1="80" x2="320" y2="80" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+              <line x1="0" y1="120" x2="320" y2="120" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+              <path d="M0,130 C40,124 80,108 120,94 S190,68 240,52 S290,34 320,24" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M0,130 C40,124 80,108 120,94 S190,68 240,52 S290,34 320,24 L320,160 L0,160 Z" fill="url(#vg1)"/>
+              <circle cx="320" cy="24" r="5" fill="#fff"/>
+              <rect x="240" y="10" width="70" height="20" rx="5" fill="rgba(74,222,128,0.25)"/>
+              <text x="275" y="24" fill="#4ade80" font-size="11" text-anchor="middle" font-family="sans-serif" font-weight="700">↑ 12.4%</text>
+              <text x="12" y="30" fill="rgba(255,255,255,.5)" font-size="11" font-family="sans-serif" font-weight="600">₮84.2M</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 3.2K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price"><i class="ti ti-tag" style="font-size:11px;"></i> ₮29,900</div>
+            <div class="viz-title">Санхүүгийн нэгдсэн тайлан 2025</div>
+            <div class="viz-author"><span class="viz-author-dot">БМ</span>Б.Мөнхбат</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 84</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 12</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0d1520,#162030);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <rect x="20" y="30" width="32" height="120" rx="3" fill="#475569" opacity=".5"/>
+              <rect x="58" y="55" width="32" height="95" rx="3" fill="#64748B" opacity=".6"/>
+              <rect x="96" y="40" width="32" height="110" rx="3" fill="#94A3B8" opacity=".7"/>
+              <rect x="134" y="20" width="32" height="130" rx="3" fill="#CBD5E1" opacity=".85"/>
+              <rect x="172" y="35" width="32" height="115" rx="3" fill="#94A3B8" opacity=".7"/>
+              <rect x="210" y="60" width="32" height="90" rx="3" fill="#64748B" opacity=".6"/>
+              <rect x="248" y="45" width="32" height="105" rx="3" fill="#475569" opacity=".5"/>
+              <line x1="0" y1="150" x2="320" y2="150" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+              <text x="36" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">1-р</text>
+              <text x="74" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">2-р</text>
+              <text x="112" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">3-р</text>
+              <text x="150" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">4-р</text>
+              <text x="188" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">5-р</text>
+              <text x="226" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">6-р</text>
+              <text x="264" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">7-р</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 1.8K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price viz-price-free"><i class="ti ti-gift" style="font-size:11px;"></i> Үнэгүй</div>
+            <div class="viz-title">Сарын зардлын задаргаа — Хэлтэсээр</div>
+            <div class="viz-author"><span class="viz-author-dot">БМ</span>Б.Мөнхбат</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 61</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 7</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0a1020,#141e2e);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <circle cx="100" cy="80" r="60" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="22"/>
+              <circle cx="100" cy="80" r="60" fill="none" stroke="#94A3B8" stroke-width="22" stroke-dasharray="188 189" stroke-dashoffset="47" stroke-linecap="butt"/>
+              <circle cx="100" cy="80" r="60" fill="none" stroke="#CBD5E1" stroke-width="22" stroke-dasharray="94 283" stroke-dashoffset="-141" stroke-linecap="butt"/>
+              <circle cx="100" cy="80" r="60" fill="none" stroke="#475569" stroke-width="22" stroke-dasharray="63 320" stroke-dashoffset="-235" stroke-linecap="butt"/>
+              <text x="100" y="75" fill="#fff" font-size="18" font-weight="700" text-anchor="middle" font-family="sans-serif">₮84M</text>
+              <text x="100" y="94" fill="rgba(255,255,255,.4)" font-size="10" text-anchor="middle" font-family="sans-serif">нийт орлого</text>
+              <rect x="185" y="30" width="10" height="10" rx="2" fill="#CBD5E1"/>
+              <text x="200" y="40" fill="rgba(255,255,255,.6)" font-size="10" font-family="sans-serif">Үйл ажиллагаа 50%</text>
+              <rect x="185" y="50" width="10" height="10" rx="2" fill="#94A3B8"/>
+              <text x="200" y="60" fill="rgba(255,255,255,.6)" font-size="10" font-family="sans-serif">Бараа бүтээгдэх. 25%</text>
+              <rect x="185" y="70" width="10" height="10" rx="2" fill="#475569"/>
+              <text x="200" y="80" fill="rgba(255,255,255,.6)" font-size="10" font-family="sans-serif">Бусад 17%</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 2.1K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price"><i class="ti ti-tag" style="font-size:11px;"></i> ₮49,900</div>
+            <div class="viz-title">Орлогын бүтцийн шинжилгээ</div>
+            <div class="viz-author"><span class="viz-author-dot">ГО</span>Г.Оюунчимэг</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 48</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 9</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0c1422,#162030);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <defs><linearGradient id="vg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80" stop-opacity=".3"/><stop offset="100%" stop-color="#4ade80" stop-opacity="0"/></linearGradient></defs>
+              <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+              <line x1="0" y1="80" x2="320" y2="80" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+              <line x1="0" y1="120" x2="320" y2="120" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+              <path d="M0,140 C30,130 60,110 90,100 S150,80 190,60 S260,30 320,20" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,140 C30,130 60,110 90,100 S150,80 190,60 S260,30 320,20 L320,160 L0,160 Z" fill="url(#vg2)"/>
+              <path d="M0,145 C30,138 60,125 90,118 S150,100 190,86 S260,60 320,50" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" opacity=".6" stroke-dasharray="4 3"/>
+              <text x="12" y="18" fill="#4ade80" font-size="11" font-family="sans-serif" font-weight="600">Бодит</text>
+              <text x="60" y="18" fill="#94A3B8" font-size="11" font-family="sans-serif">Зорилго</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 1.4K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-title">Зорилго vs Бодит гүйцэтгэл — 2025</div>
+            <div class="viz-author"><span class="viz-author-dot">НС</span>Н.Сарнай</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 37</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 5</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div><!-- /container -->
+    </div>
+
+    <!-- VIZ SECTION 2: Борлуулалтын тренд -->
+    <div class="viz-section">
+      <div class="container">
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-badge green">Борлуулалт</span>
+          <h2>Борлуулалтын тренд шинжилгээ</h2>
+          <p>Бүс нутаг, бүтээгдэхүүн, хугацааны задаргаа</p>
+        </div>
+        <button class="see-all" onclick="showToast('Борлуулалтын бүх dashboard удахгүй нэвтрэх боломжтой!')">Бүгдийг харах <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      <div class="viz-grid">
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0d1f12,#1a3a22);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <rect x="15"  y="80" width="18" height="70" rx="2" fill="#4ade80" opacity=".5"/>
+              <rect x="35"  y="100" width="18" height="50" rx="2" fill="#22c55e" opacity=".7"/>
+              <rect x="68"  y="60" width="18" height="90" rx="2" fill="#4ade80" opacity=".55"/>
+              <rect x="88"  y="78" width="18" height="72" rx="2" fill="#22c55e" opacity=".72"/>
+              <rect x="121" y="40" width="18" height="110" rx="2" fill="#4ade80" opacity=".65"/>
+              <rect x="141" y="58" width="18" height="92" rx="2" fill="#22c55e" opacity=".8"/>
+              <rect x="174" y="25" width="18" height="125" rx="2" fill="#4ade80" opacity=".78"/>
+              <rect x="194" y="42" width="18" height="108" rx="2" fill="#22c55e" opacity=".88"/>
+              <rect x="227" y="15" width="18" height="135" rx="2" fill="#4ade80"/>
+              <rect x="247" y="30" width="18" height="120" rx="2" fill="#22c55e"/>
+              <line x1="0" y1="150" x2="320" y2="150" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <rect x="8" y="8" width="9" height="9" rx="1.5" fill="#4ade80" opacity=".8"/>
+              <text x="20" y="17" fill="rgba(255,255,255,.5)" font-size="9" font-family="sans-serif">Зорилго</text>
+              <rect x="8" y="20" width="9" height="9" rx="1.5" fill="#22c55e"/>
+              <text x="20" y="29" fill="rgba(255,255,255,.5)" font-size="9" font-family="sans-serif">Бодит</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 2.2K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price"><i class="ti ti-tag" style="font-size:11px;"></i> ₮39,900</div>
+            <div class="viz-title">Борлуулалтын шинжилгээ — Бүс нутгаар</div>
+            <div class="viz-author"><span class="viz-author-dot">ДА</span>Д.Ариунаа</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 61</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 8</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0d1f12,#102818);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <defs><linearGradient id="vg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4ade80" stop-opacity=".7"/><stop offset="100%" stop-color="#22c55e" stop-opacity=".9"/></linearGradient></defs>
+              <rect x="20" y="22" width="280" height="16" rx="3" fill="rgba(255,255,255,.07)"/>
+              <rect x="20" y="22" width="210" height="16" rx="3" fill="url(#vg3)"/>
+              <text x="16" y="16" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">УБ хот</text>
+              <rect x="20" y="46" width="280" height="16" rx="3" fill="rgba(255,255,255,.07)"/>
+              <rect x="20" y="46" width="170" height="16" rx="3" fill="url(#vg3)" opacity=".8"/>
+              <text x="16" y="40" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Дархан</text>
+              <rect x="20" y="70" width="280" height="16" rx="3" fill="rgba(255,255,255,.07)"/>
+              <rect x="20" y="70" width="140" height="16" rx="3" fill="url(#vg3)" opacity=".65"/>
+              <text x="16" y="64" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Эрдэнэт</text>
+              <rect x="20" y="94" width="280" height="16" rx="3" fill="rgba(255,255,255,.07)"/>
+              <rect x="20" y="94" width="100" height="16" rx="3" fill="url(#vg3)" opacity=".5"/>
+              <text x="16" y="88" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Өвөрхангай</text>
+              <rect x="20" y="118" width="280" height="16" rx="3" fill="rgba(255,255,255,.07)"/>
+              <rect x="20" y="118" width="80" height="16" rx="3" fill="url(#vg3)" opacity=".4"/>
+              <text x="16" y="112" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Бусад аймаг</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 1.6K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-title">Аймаг, хотын борлуулалтын харьцуулалт</div>
+            <div class="viz-author"><span class="viz-author-dot">ДА</span>Д.Ариунаа</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 44</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 6</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#1a1226,#2a1f3d);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <circle cx="90" cy="80" r="65" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="24"/>
+              <circle cx="90" cy="80" r="65" fill="none" stroke="#a78bfa" stroke-width="24" stroke-dasharray="204 204" stroke-dashoffset="51" stroke-linecap="butt"/>
+              <circle cx="90" cy="80" r="65" fill="none" stroke="#7c3aed" stroke-width="24" stroke-dasharray="102 306" stroke-dashoffset="-153" stroke-linecap="butt"/>
+              <circle cx="90" cy="80" r="65" fill="none" stroke="#6d28d9" stroke-width="24" stroke-dasharray="68 340" stroke-dashoffset="-255" stroke-linecap="butt"/>
+              <text x="90" y="75" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="sans-serif">1,284</text>
+              <text x="90" y="93" fill="rgba(255,255,255,.4)" font-size="9" text-anchor="middle" font-family="sans-serif">захиалга</text>
+              <rect x="175" y="35" width="10" height="10" rx="2" fill="#a78bfa"/>
+              <text x="190" y="44" fill="rgba(255,255,255,.55)" font-size="10" font-family="sans-serif">Онлайн 50%</text>
+              <rect x="175" y="55" width="10" height="10" rx="2" fill="#7c3aed"/>
+              <text x="190" y="64" fill="rgba(255,255,255,.55)" font-size="10" font-family="sans-serif">Дэлгүүр 25%</text>
+              <rect x="175" y="75" width="10" height="10" rx="2" fill="#6d28d9"/>
+              <text x="190" y="84" fill="rgba(255,255,255,.55)" font-size="10" font-family="sans-serif">Бусад 17%</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 847</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price viz-price-free"><i class="ti ti-gift" style="font-size:11px;"></i> Үнэгүй</div>
+            <div class="viz-title">Захиалгын суваг — Эх сурвалжаар</div>
+            <div class="viz-author"><span class="viz-author-dot">НС</span>Н.Сарнай</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 29</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 4</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#0d1f12,#1a3a22);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <defs>
+                <linearGradient id="vg4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80" stop-opacity=".35"/><stop offset="100%" stop-color="#4ade80" stop-opacity="0"/></linearGradient>
+                <linearGradient id="vg4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22c55e" stop-opacity=".25"/><stop offset="100%" stop-color="#22c55e" stop-opacity="0"/></linearGradient>
+              </defs>
+              <path d="M0,130 C40,118 80,96 120,82 S200,54 260,38 L320,30 L320,160 L0,160 Z" fill="url(#vg4a)"/>
+              <path d="M0,130 C40,118 80,96 120,82 S200,54 260,38 L320,30" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M0,142 C40,134 80,118 120,108 S200,84 260,68 L320,60 L320,160 L0,160 Z" fill="url(#vg4b)"/>
+              <path d="M0,142 C40,134 80,118 120,108 S200,84 260,68 L320,60" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 3"/>
+              <line x1="0" y1="40" x2="320" y2="40" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+              <line x1="0" y1="80" x2="320" y2="80" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+              <line x1="0" y1="120" x2="320" y2="120" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 1.9K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price"><i class="ti ti-tag" style="font-size:11px;"></i> ₮24,900</div>
+            <div class="viz-title">6 сарын борлуулалтын тренд харьцуулалт</div>
+            <div class="viz-author"><span class="viz-author-dot">ДБ</span>Д.Болд</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 52</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 11</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div><!-- /container -->
+    </div>
+
+    <!-- VIZ SECTION 3: HR -->
+    <div class="viz-section">
+      <div class="container">
+      <div class="sec-head">
+        <div class="sec-head-left">
+          <span class="sec-badge purple">HR</span>
+          <h2>HR & Хүний нөөц</h2>
+          <p>Цалин, гүйцэтгэл, ажилтны шинжилгээ</p>
+        </div>
+        <button class="see-all" onclick="showToast('HR-ийн бүх dashboard удахгүй нэвтрэх боломжтой!')">Бүгдийг харах <i class="ti ti-arrow-right" style="font-size:12px;"></i></button>
+      </div>
+      <div class="viz-grid">
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#1a1226,#2a1f3d);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#a78bfa" stroke-width="20" stroke-dasharray="173 173" stroke-dashoffset="43" stroke-linecap="butt"/>
+              <circle cx="80" cy="80" r="55" fill="none" stroke="#7c3aed" stroke-width="20" stroke-dasharray="87 259" stroke-dashoffset="-130" stroke-linecap="butt"/>
+              <text x="80" y="75" fill="#fff" font-size="15" font-weight="700" text-anchor="middle" font-family="sans-serif">312</text>
+              <text x="80" y="92" fill="rgba(255,255,255,.4)" font-size="9" text-anchor="middle" font-family="sans-serif">ажилтан</text>
+              <rect x="158" y="20" width="148" height="36" rx="5" fill="rgba(255,255,255,.07)"/>
+              <text x="168" y="34" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Дундаж цалин</text>
+              <text x="168" y="50" fill="#fff" font-size="14" font-weight="700" font-family="sans-serif">₮1.8M</text>
+              <rect x="158" y="64" width="148" height="36" rx="5" fill="rgba(255,255,255,.07)"/>
+              <text x="168" y="78" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Ажлаас гарсан</text>
+              <text x="168" y="94" fill="#a78bfa" font-size="14" font-weight="700" font-family="sans-serif">3.2%</text>
+              <rect x="158" y="108" width="148" height="36" rx="5" fill="rgba(255,255,255,.07)"/>
+              <text x="168" y="122" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Шинэ ажилтан</text>
+              <text x="168" y="138" fill="#c4b5fd" font-size="14" font-weight="700" font-family="sans-serif">24</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 4.9K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-price"><i class="ti ti-tag" style="font-size:11px;"></i> ₮59,900</div>
+            <div class="viz-title">HR & Цалингийн нэгдсэн тайлан</div>
+            <div class="viz-author"><span class="viz-author-dot">ЭБ</span>Эрхэмбаяр Б.</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 117</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 17</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#120e22,#1e1832);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <defs><linearGradient id="vg5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a78bfa" stop-opacity=".8"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+              <text x="16" y="28" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Үйлдвэрлэл</text>
+              <rect x="16" y="32" width="284" height="14" rx="3" fill="rgba(255,255,255,.06)"/>
+              <rect x="16" y="32" width="180" height="14" rx="3" fill="url(#vg5)" opacity=".9"/>
+              <text x="16" y="62" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Удирдлага</text>
+              <rect x="16" y="66" width="284" height="14" rx="3" fill="rgba(255,255,255,.06)"/>
+              <rect x="16" y="66" width="220" height="14" rx="3" fill="url(#vg5)" opacity=".8"/>
+              <text x="16" y="96" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Маркетинг</text>
+              <rect x="16" y="100" width="284" height="14" rx="3" fill="rgba(255,255,255,.06)"/>
+              <rect x="16" y="100" width="150" height="14" rx="3" fill="url(#vg5)" opacity=".7"/>
+              <text x="16" y="130" fill="rgba(255,255,255,.4)" font-size="9" font-family="sans-serif">Санхүү</text>
+              <rect x="16" y="134" width="284" height="14" rx="3" fill="rgba(255,255,255,.06)"/>
+              <rect x="16" y="134" width="110" height="14" rx="3" fill="url(#vg5)" opacity=".6"/>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 2.3K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-title">Хэлтэсийн гүйцэтгэлийн харьцуулалт</div>
+            <div class="viz-author"><span class="viz-author-dot">ЭБ</span>Эрхэмбаяр Б.</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 73</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 14</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#1a1226,#221830);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <rect x="20" y="50" width="36" height="100" rx="3" fill="#c4b5fd" opacity=".6"/>
+              <rect x="64" y="30" width="36" height="120" rx="3" fill="#a78bfa" opacity=".75"/>
+              <rect x="108" y="60" width="36" height="90" rx="3" fill="#7c3aed" opacity=".8"/>
+              <rect x="152" y="40" width="36" height="110" rx="3" fill="#a78bfa" opacity=".7"/>
+              <rect x="196" y="25" width="36" height="125" rx="3" fill="#c4b5fd" opacity=".65"/>
+              <rect x="240" y="55" width="36" height="95" rx="3" fill="#7c3aed" opacity=".75"/>
+              <line x1="0" y1="150" x2="320" y2="150" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <text x="38" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">1-р</text>
+              <text x="82" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">2-р</text>
+              <text x="126" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">3-р</text>
+              <text x="170" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">4-р</text>
+              <text x="214" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">5-р</text>
+              <text x="258" y="158" fill="rgba(255,255,255,.3)" font-size="8" font-family="sans-serif" text-anchor="middle">6-р</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 1.1K</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-title">Цалингийн өөрчлөлтийн динамик</div>
+            <div class="viz-author">Б.Энхтуяа</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 38</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 6</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-card" onclick="showToast('Dashboard удахгүй нэвтрэх боломжтой!')">
+          <div class="viz-thumb" style="background:linear-gradient(135deg,#120e22,#1e183a);">
+            <svg viewBox="0 0 320 160" style="width:100%;height:100%;">
+              <rect x="20" y="20" width="130" height="60" rx="6" fill="rgba(255,255,255,.07)"/>
+              <text x="30" y="38" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Ажлаас гарсан</text>
+              <text x="30" y="56" fill="#a78bfa" font-size="20" font-weight="700" font-family="sans-serif">3.2%</text>
+              <text x="30" y="72" fill="rgba(74,222,128,.7)" font-size="10" font-family="sans-serif">↓ 0.8% өмнөх сараас</text>
+              <rect x="160" y="20" width="140" height="60" rx="6" fill="rgba(255,255,255,.07)"/>
+              <text x="170" y="38" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Ажилд авсан</text>
+              <text x="170" y="56" fill="#c4b5fd" font-size="20" font-weight="700" font-family="sans-serif">24</text>
+              <text x="170" y="72" fill="rgba(255,255,255,.4)" font-size="10" font-family="sans-serif">энэ сар</text>
+              <rect x="20" y="92" width="280" height="56" rx="6" fill="rgba(255,255,255,.05)"/>
+              <text x="30" y="108" fill="rgba(255,255,255,.45)" font-size="9" font-family="sans-serif">Ажилд байх хугацаа</text>
+              <rect x="30" y="116" width="240" height="10" rx="3" fill="rgba(255,255,255,.06)"/>
+              <rect x="30" y="116" width="168" height="10" rx="3" fill="#7c3aed" opacity=".8"/>
+              <text x="30" y="140" fill="rgba(255,255,255,.35)" font-size="9" font-family="sans-serif">Дундаж: 2.8 жил</text>
+            </svg>
+            <div class="viz-views"><i class="ti ti-eye" style="font-size:11px;"></i> 987</div>
+          </div>
+          <div class="viz-body">
+            <div class="viz-title">Ажилтны эргэлт & Ажилд байх хугацаа</div>
+            <div class="viz-author"><span class="viz-author-dot">ЭБ</span>Эрхэмбаяр Б.</div>
+            <div class="viz-footer">
+              <div class="viz-actions">
+                <span class="viz-action"><i class="ti ti-heart"></i> 31</span>
+                <span class="viz-action"><i class="ti ti-message-circle"></i> 5</span>
+                <span class="viz-action"><i class="ti ti-share"></i></span>
+              </div>
+              <i class="ti ti-bookmark viz-bookmark"></i>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      </div><!-- /container -->
+    </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function toggleFollow(btn) {
+  const f = btn.classList.toggle('following');
+  btn.textContent = f ? 'Дагаж байна' : 'Дагах';
+  showToast(f ? 'Дагалт амжилттай!' : 'Дагалтаас гарлаа.');
+}
+
+function filterTab(btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function scrollAuthors(dir) {
+  const el = document.getElementById('author-scroll');
+  el.scrollBy({ left: dir * 480, behavior: 'smooth' });
+}
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+</script>
+</body>
+</html>

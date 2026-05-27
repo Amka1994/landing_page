@@ -69,8 +69,54 @@ a{color:inherit;}
 .chart-box{background:rgba(26,42,68,0.9);border-radius:10px;padding:10px;border:1px solid rgba(255,255,255,0.06);}
 .c-lbl{font-size:9px;color:var(--gray-blue);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px;}
 .bars{display:flex;align-items:flex-end;gap:4px;height:52px;}
-.b{flex:1;border-radius:2px 2px 0 0;background:#94A3B8;opacity:.5;}
+.b{flex:1;border-radius:2px 2px 0 0;background:#94A3B8;opacity:.5;transform-origin:bottom;animation:barDrama 6.5s ease-in-out infinite;will-change:transform;}
 .b.hi{opacity:1;background:#CBD5E1;}
+@keyframes barDrama{
+  0%        {transform:scaleY(0);}
+  9%        {transform:scaleY(1.22);}
+  13%       {transform:scaleY(0.87);}
+  17%       {transform:scaleY(1.08);}
+  20%       {transform:scaleY(0.97);}
+  22%       {transform:scaleY(1);}
+  64%       {transform:scaleY(1);}
+  68%       {transform:scaleY(1.07);}
+  75%       {transform:scaleY(0);}
+  100%      {transform:scaleY(0);}
+}
+.bars .b:nth-child(1){animation-delay:0s;}
+.bars .b:nth-child(2){animation-delay:.09s;}
+.bars .b:nth-child(3){animation-delay:.18s;}
+.bars .b:nth-child(4){animation-delay:.27s;}
+.bars .b:nth-child(5){animation-delay:.36s;}
+.bars .b:nth-child(6){animation-delay:.45s;}
+.bars .b:nth-child(7){animation-delay:.54s;}
+@keyframes donutDrama1{
+  0%,10%  {stroke-dasharray:0 126;}
+  38%     {stroke-dasharray:60 66;}
+  44%     {stroke-dasharray:44 82;}
+  49%     {stroke-dasharray:53 73;}
+  52%     {stroke-dasharray:50 76;}
+  64%     {stroke-dasharray:50 76;}
+  74%     {stroke-dasharray:0 126;}
+  100%    {stroke-dasharray:0 126;}
+}
+@keyframes donutDrama2{
+  0%,16%  {stroke-dasharray:0 126;}
+  44%     {stroke-dasharray:40 86;}
+  50%     {stroke-dasharray:24 102;}
+  55%     {stroke-dasharray:33 93;}
+  58%     {stroke-dasharray:30 96;}
+  64%     {stroke-dasharray:30 96;}
+  74%     {stroke-dasharray:0 126;}
+  100%    {stroke-dasharray:0 126;}
+}
+.donut-c circle:nth-child(2){animation:donutDrama1 6.5s ease-in-out infinite;}
+.donut-c circle:nth-child(3){animation:donutDrama2 6.5s ease-in-out infinite;}
+@keyframes chartGlow{
+  22%,64%{border-color:rgba(203,213,225,0.22);box-shadow:0 0 18px rgba(148,163,184,0.14);}
+  0%,76%,100%{border-color:rgba(255,255,255,0.06);box-shadow:none;}
+}
+.chart-row .chart-box{animation:chartGlow 6.5s ease-in-out infinite;}
 .donut-c{display:flex;align-items:center;justify-content:center;height:65px;}
 .leg{margin-top:4px;display:flex;flex-direction:column;gap:3px;}
 .leg-row{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--gray-blue);}
@@ -361,9 +407,9 @@ a{color:inherit;}
     </div>
     <div class="nav-links">
       <a href="#ai">AI Agent</a>
-      <a href="#marketplace">Marketplace</a>
+      <a href="community.html">Community</a>
       <a href="#integration">Интеграц</a>
-      <a href="#pricing">Үнэ</a>
+<a href="#pricing">Үнэ</a>
       <a href="#" class="nav-btn">Үнэгүй эхлэх</a>
     </div>
     <button class="hamburger" id="hamburger" aria-label="Цэс"><span></span><span></span><span></span></button>
@@ -371,9 +417,9 @@ a{color:inherit;}
   <div class="container">
     <div class="nav-mobile" id="nav-mobile">
       <a href="#ai">AI Agent</a>
-      <a href="#marketplace">Marketplace</a>
+      <a href="community.html">Community</a>
       <a href="#integration">Интеграц</a>
-      <a href="#pricing">Үнэ</a>
+<a href="#pricing">Үнэ</a>
       <a href="#">Үнэгүй эхлэх</a>
     </div>
   </div>
@@ -619,10 +665,10 @@ a{color:inherit;}
   </div>
 </section>
 
-<!-- MARKETPLACE -->
+<!-- COMMUNITY -->
 <section class="section" id="marketplace">
   <div class="container">
-    <span class="sec-eyebrow">Marketplace</span>
+    <span class="sec-eyebrow">Community</span>
     <div class="sec-title">Template зарж орлого олоорой</div>
     <div class="sec-sub">Өөрийн гаргасан template-г зарж, бусдын хийсэн template-г худалдан авна</div>
     <div class="mkt-top-bar">
@@ -634,7 +680,7 @@ a{color:inherit;}
         <span class="mkt-step-sep">→</span>
         <div class="mkt-step">
           <div class="mkt-step-num">2</div>
-          <div class="mkt-step-info"><div class="earn-ttl">Үнээ тогтоо</div><div class="earn-desc">Marketplace дээр байршуул</div></div>
+          <div class="mkt-step-info"><div class="earn-ttl">Үнээ тогтоо</div><div class="earn-desc">Community дээр байршуул</div></div>
         </div>
         <span class="mkt-step-sep">→</span>
         <div class="mkt-step">
@@ -648,6 +694,7 @@ a{color:inherit;}
         <div class="mkt-stat-item"><span class="mkt-stat-v">80%</span><span class="mkt-stat-l">таны авах хувь</span></div>
       </div>
     </div>
+
     <div class="mkt-grid">
       <div class="mkt-card2">
         <div class="mkt-card2-head">
@@ -718,7 +765,7 @@ a{color:inherit;}
         <div class="price-save">≈ нягтлангийн 3 цагийн үнэ</div>
         <div class="price-desc f">10–50 хэрэглэгч · Хязгааргүй dashboard</div>
         <div class="price-item f"><i class="ti ti-check"></i> Жижиг бизнесийн бүх боломж</div>
-        <div class="price-item f"><i class="ti ti-check"></i> Marketplace хандалт</div>
+        <div class="price-item f"><i class="ti ti-check"></i> Community хандалт</div>
         <div class="price-item f"><i class="ti ti-check"></i> ERP / API холболт</div>
         <div class="price-item f"><i class="ti ti-check"></i> Template зарах эрх</div>
         <div class="price-item f"><i class="ti ti-check"></i> Бүрэн AI Agent хандалт</div>
@@ -759,7 +806,7 @@ a{color:inherit;}
     </div>
     <div class="testi-card">
       <div class="testi-stars">★★★★★</div>
-      <div class="testi-quote">"1С системтэй холбогдоод өдөр бүрийн тайланг <em>автоматаар</em> гаргах болсон. Marketplace-аас авсан template яг тохирсон байлаа."</div>
+      <div class="testi-quote">"1С системтэй холбогдоод өдөр бүрийн тайланг <em>автоматаар</em> гаргах болсон. Community-аас авсан template яг тохирсон байлаа."</div>
       <div class="testi-person">
         <div class="testi-avatar">НО</div>
         <div><div class="testi-name">Номин О.</div><div class="testi-role">Санхүүгийн менежер</div><span class="testi-tag">Үйлдвэрлэлийн компани · Дархан</span></div>
@@ -770,7 +817,7 @@ a{color:inherit;}
       <div class="testi-quote">"HR template-г marketplace дээр зарж <em>сард ₮300,000 гаруй</em> нэмэлт орлого олж байна. Энэ боломж өөр BI хэрэгсэлд байхгүй."</div>
       <div class="testi-person">
         <div class="testi-avatar">ЭБ</div>
-        <div><div class="testi-name">Эрхэмбаяр Б.</div><div class="testi-role">BI аналист · Template зохиогч</div><span class="testi-tag">Marketplace · 4.9⭐ (17)</span></div>
+        <div><div class="testi-name">Эрхэмбаяр Б.</div><div class="testi-role">BI аналист · Template зохиогч</div><span class="testi-tag">Community · 4.9⭐ (17)</span></div>
       </div>
     </div>
     </div>
@@ -947,8 +994,16 @@ document.querySelectorAll('.price-btn').forEach((btn, i) => {
   });
 });
 
-const mktAll = document.querySelector('.mkt-card[style*="dashed"]');
-if (mktAll) mktAll.addEventListener('click', () => showToast('Marketplace тун удахгүй нэвтрэх боломжтой болно!'));
+function toggleFollow(btn) {
+  const isFollowing = btn.classList.toggle('following');
+  if (isFollowing) {
+    btn.innerHTML = '<i class="ti ti-user-check" style="font-size:12px;"></i> Дагаж байна';
+    showToast('Дагалт амжилттай! Шинэ ажлын мэдэгдэл авах болно.');
+  } else {
+    btn.innerHTML = '<i class="ti ti-user-plus" style="font-size:12px;"></i> Дагах';
+    showToast('Дагалтаас гарлаа.');
+  }
+}
 
 // Pricing toggle
 const ptSwitch = document.getElementById('pt-switch');
